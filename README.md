@@ -1,0 +1,32 @@
+# endpoint-usb-dlp
+
+Lightweight **Endpoint USB DLP prototype** for Windows written in Python, emitting structured NDJSON security telemetry for **Wazuh SIEM** ingestion.
+
+> **Disclaimer:** Educational/lab prototype. It is **not** a replacement for enterprise Endpoint DLP solutions, and does not by itself certify GDPR/NIS 2/ISO 27001 compliance.
+
+## Features
+- Detects removable (USB) drives on Windows via Win32 APIs (`ctypes`) and monitors newly copied/moved files via `watchdog`.
+- Inspects plain-text and Excel (`.xlsx`/`.xls` via `openpyxl`) files.
+- Reduces false positives by validating:
+  - **Portuguese NIF/NIPC** official `mod-11` check digit.
+  - **Portuguese IBAN (`PT50`)** ISO 13616 `mod-97` checksum.
+  - Classification keywords (`Confidencial`, `Secreto`).
+- Moves matching files to local quarantine (`C:\DLP\quarantine`) and records `quarantined` vs `quarantine_failed` accurately.
+- Writes immediate-flushed NDJSON events to `C:\DLP\logs\dlp_events.json` aligned with `ossec.conf`.
+- Includes companion YARA rules (`rules/dlp_rules.yar`).
+
+## Setup & Usage (Windows)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install watchdog openpyxl
+python dlp_usb_monitor.py
+```
+
+## Run Unit Tests (cross-platform, no USB drive required)
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Wazuh Agent Integration
+Copy the `<localfile>` blocks from `ossec.conf` into your Windows Wazuh agent configuration and replace `192.0.2.10` (RFC 5737 placeholder) with your Wazuh Manager IP.
