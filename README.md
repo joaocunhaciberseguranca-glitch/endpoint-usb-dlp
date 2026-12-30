@@ -30,3 +30,8 @@ python -m unittest discover -s tests -v
 
 ## Wazuh Agent Integration
 Copy the `<localfile>` blocks from `ossec.conf` into your Windows Wazuh agent configuration and replace `192.0.2.10` (RFC 5737 placeholder) with your Wazuh Manager IP.
+
+## Part of the Aegis Open-Source Cyber Defense Suite
+- **[aegis-open](https://github.com/joaocunhaciberseguranca-glitch/aegis-open):** Ingest `dlp_events.json` natively into `aegis-open ndr` to correlate USB exfiltration alerts with Suricata and Wazuh kill-chains (`python -m aegis_open.cli ndr --input dlp_events.json eve.json`). `aegis-open` also audits this repository automatically in CI.
+- **[soc-shield](https://github.com/joaocunhaciberseguranca-glitch/soc-shield):** Pseudonymize DLP NDJSON logs offline before external LLM review.
+- **[sysmon-wazuh-lab](https://github.com/joaocunhaciberseguranca-glitch/sysmon-wazuh-lab)** & **[fortigate-ioc-portal](https://github.com/joaocunhaciberseguranca-glitch/fortigate-ioc-portal):** Companion endpoint telemetry and firewall blocking portals.
