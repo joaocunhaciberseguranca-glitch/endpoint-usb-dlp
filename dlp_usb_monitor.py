@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Endpoint USB DLP Monitor (Prototype) — Windows + Wazuh JSON Telemetry.
 
 Detects removable drives (USB), inspects newly copied text/Excel files for
@@ -8,6 +7,8 @@ Wazuh agent ingestion (C:\\DLP\\logs\\dlp_events.json).
 """
 
 from __future__ import annotations
+
+__version__ = "1.0.0"
 
 import ctypes
 import getpass
