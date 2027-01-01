@@ -1,6 +1,7 @@
 # `endpoint-usb-dlp` — Windows USB DLP Monitor & Wazuh NDJSON Telemetry (`v1.0.0`)
 
 [![CI](https://github.com/joaocunhaciberseguranca-glitch/endpoint-usb-dlp/actions/workflows/ci.yml/badge.svg)](https://github.com/joaocunhaciberseguranca-glitch/endpoint-usb-dlp/actions/workflows/ci.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/19137/badge)](https://www.bestpractices.dev/projects/19137)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 > **Governance & Docs:** [SECURITY.md](./SECURITY.md) · [CHANGELOG.md](./CHANGELOG.md) · [CONTRIBUTING.md](./CONTRIBUTING.md)
